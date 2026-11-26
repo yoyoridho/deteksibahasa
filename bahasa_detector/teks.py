@@ -5,7 +5,6 @@ import unicodedata
 
 _URL = re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE)
 _MENTION = re.compile(r"[@#]\w+")
-_BUKAN_HURUF = re.compile(r"[^a-zà-öø-ÿ\s']")
 _SPASI = re.compile(r"\s+")
 
 
@@ -21,11 +20,12 @@ def normalisasi(teks: str) -> str:
         raise TypeError("Teks harus berupa string.")
 
     teks = unicodedata.normalize("NFKC", teks).lower()
+    teks = teks.translate(str.maketrans({"’": "'", "‘": "'", "`": "'"}))
     teks = _URL.sub(" ", teks)
     teks = _MENTION.sub(" ", teks)
-    teks = _BUKAN_HURUF.sub(" ", teks)
+    teks = "".join(c if c.isalpha() or unicodedata.category(c).startswith("M") or c in " '" else " " for c in teks)
     teks = _SPASI.sub(" ", teks)
-    return teks.strip()
+    return teks.strip() if any(c.isalpha() for c in teks) else ""
 
 
 def normalisasi_banyak(daftar_teks) -> list[str]:

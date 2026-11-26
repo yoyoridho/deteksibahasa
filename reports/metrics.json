@@ -1,0 +1,315 @@
+{
+  "model": "TF-IDF karakter + kata, Logistic Regression",
+  "dibuat": "2026-11-11T16:26:40+07:00",
+  "n_data": 405,
+  "n_latih": 324,
+  "n_uji": 81,
+  "jumlah_kelas": 9,
+  "distribusi": {
+    "Bali": 45,
+    "Banjar": 45,
+    "Batak": 45,
+    "Bugis": 45,
+    "Indonesia": 45,
+    "Jawa": 45,
+    "Madura": 45,
+    "Minang": 45,
+    "Sunda": 45
+  },
+  "parameter": {
+    "C": 1.0,
+    "char_ngram": "2-5",
+    "word_ngram": "1-2",
+    "class_weight": "balanced"
+  },
+  "holdout": {
+    "akurasi": 1.0,
+    "macro_f1": 1.0,
+    "laporan": "              precision    recall  f1-score   support\n\n        Bali      1.000     1.000     1.000         9\n      Banjar      1.000     1.000     1.000         9\n       Batak      1.000     1.000     1.000         9\n       Bugis      1.000     1.000     1.000         9\n   Indonesia      1.000     1.000     1.000         9\n        Jawa      1.000     1.000     1.000         9\n      Madura      1.000     1.000     1.000         9\n      Minang      1.000     1.000     1.000         9\n       Sunda      1.000     1.000     1.000         9\n\n    accuracy                          1.000        81\n   macro avg      1.000     1.000     1.000        81\nweighted avg      1.000     1.000     1.000        81\n",
+    "per_kelas": {
+      "Bali": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "Banjar": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "Batak": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "Bugis": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "Indonesia": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "Jawa": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "Madura": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "Minang": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "Sunda": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 81.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 81.0
+      }
+    },
+    "kesalahan": []
+  },
+  "cross_validation": {
+    "lipatan": 5,
+    "akurasi": 0.992593,
+    "macro_f1": 0.992563,
+    "laporan": "              precision    recall  f1-score   support\n\n        Bali      1.000     0.956     0.977        45\n      Banjar      1.000     0.978     0.989        45\n       Batak      1.000     1.000     1.000        45\n       Bugis      1.000     1.000     1.000        45\n   Indonesia      0.978     1.000     0.989        45\n        Jawa      0.978     1.000     0.989        45\n      Madura      1.000     1.000     1.000        45\n      Minang      1.000     1.000     1.000        45\n       Sunda      0.978     1.000     0.989        45\n\n    accuracy                          0.993       405\n   macro avg      0.993     0.993     0.993       405\nweighted avg      0.993     0.993     0.993       405\n",
+    "metode": "Nested StratifiedGroupKFold: 5 lipatan luar, 3 lipatan pemilihan C",
+    "skor_lipatan": [
+      1.0,
+      1.0,
+      0.9753086419753086,
+      0.9876543209876543,
+      1.0
+    ],
+    "per_kelas": {
+      "Bali": {
+        "precision": 1.0,
+        "recall": 0.9555555555555556,
+        "f1-score": 0.9772727272727273,
+        "support": 45.0
+      },
+      "Banjar": {
+        "precision": 1.0,
+        "recall": 0.9777777777777777,
+        "f1-score": 0.9887640449438202,
+        "support": 45.0
+      },
+      "Batak": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "Bugis": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "Indonesia": {
+        "precision": 0.9782608695652174,
+        "recall": 1.0,
+        "f1-score": 0.989010989010989,
+        "support": 45.0
+      },
+      "Jawa": {
+        "precision": 0.9782608695652174,
+        "recall": 1.0,
+        "f1-score": 0.989010989010989,
+        "support": 45.0
+      },
+      "Madura": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "Minang": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "Sunda": {
+        "precision": 0.9782608695652174,
+        "recall": 1.0,
+        "f1-score": 0.989010989010989,
+        "support": 45.0
+      },
+      "accuracy": 0.9925925925925926,
+      "macro avg": {
+        "precision": 0.9927536231884058,
+        "recall": 0.9925925925925926,
+        "f1-score": 0.9925633043610572,
+        "support": 405.0
+      },
+      "weighted avg": {
+        "precision": 0.9927536231884059,
+        "recall": 0.9925925925925926,
+        "f1-score": 0.9925633043610571,
+        "support": 405.0
+      }
+    },
+    "kesalahan": [
+      {
+        "teks": "Ujane banget mawinan margine blabar.",
+        "aktual": "Bali",
+        "prediksi": "Jawa"
+      },
+      {
+        "teks": "Sajebag anak bungah rikala mirengang orta punika.",
+        "aktual": "Bali",
+        "prediksi": "Indonesia"
+      },
+      {
+        "teks": "Sabarataan urang sanang waktu mandangar habar itu.",
+        "aktual": "Banjar",
+        "prediksi": "Sunda"
+      }
+    ]
+  },
+  "matriks_kebingungan": {
+    "label": [
+      "Bali",
+      "Banjar",
+      "Batak",
+      "Bugis",
+      "Indonesia",
+      "Jawa",
+      "Madura",
+      "Minang",
+      "Sunda"
+    ],
+    "nilai": [
+      [
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ]
+    ]
+  },
+  "versi_sklearn": "1.9.1"
+}

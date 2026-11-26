@@ -1,0 +1,2 @@
+﻿playwright>=1.50,<2
+Markdown>=3.7,<4

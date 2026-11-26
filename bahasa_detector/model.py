@@ -101,8 +101,14 @@ class DetektorBahasa:
         teratas = hasil_top[0]
 
         kata_kunci = self.fitur_penting(teks, bahasa=teratas["bahasa"], top_n=6)
+        vektor_kata = dict(self.pipeline.named_steps["fitur"].transformer_list)["kata"]
+        tokens = bersih.split()
+        oov = [kata for kata in tokens if kata not in vektor_kata.vocabulary_]
+        rasio_oov = len(oov) / len(tokens)
 
         peringatan: list[str] = []
+        if rasio_oov > 0.5:
+            peringatan.append("Sebagian besar kata di luar kosakata latih; bahasa mungkin di luar cakupan model.")
         if len(bersih.split()) < 3:
             peringatan.append("Teks sangat pendek sehingga hasil bisa kurang akurat.")
         if teratas["keyakinan"] < MIN_CONFIDENCE:
@@ -119,6 +125,17 @@ class DetektorBahasa:
             "top": hasil_top,
             "kata_kunci": kata_kunci,
             "peringatan": " ".join(peringatan) if peringatan else None,
+            "analisis": {
+                "token": tokens,
+                "jumlah_token": len(tokens),
+                "oov": sorted(set(oov)),
+                "rasio_oov": round(rasio_oov, 6),
+                "distribusi": [
+                    {"bahasa": kelas[i], "keyakinan": round(float(probabilitas[i]), 6)}
+                    for i in probabilitas.argsort()[::-1]
+                ],
+                "status": "perlu-tinjauan" if peringatan else "cukup-yakin",
+            },
         }
 
     def _probabilitas(self, teks: str):
@@ -146,7 +163,10 @@ class DetektorBahasa:
         bersih = normalisasi(teks)
         fitur = self.pipeline.named_steps["fitur"]
         klasifier = self.pipeline.named_steps["klasifier"]
-        koefisien = klasifier.coef_[kelas.index(bahasa)]
+        if len(kelas) == 2 and klasifier.coef_.shape[0] == 1:
+            koefisien = klasifier.coef_[0] * (1 if bahasa == kelas[1] else -1)
+        else:
+            koefisien = klasifier.coef_[kelas.index(bahasa)]
 
         # FeatureUnion menyusun fitur karakter lebih dulu, lalu fitur kata.
         offset = 0
@@ -181,8 +201,6 @@ class DetektorBahasa:
         hasil = [k for k, _ in unigram[:top_n]]
         if len(hasil) < min(3, top_n):
             hasil.extend(k for k, _ in bigram[: top_n - len(hasil)])
-        if not hasil:
-            hasil = sorted(set(bersih.split()), key=len, reverse=True)[:top_n]
         return hasil
 
     def simpan(self, path: str | Path = MODEL_PATH) -> Path:
@@ -219,7 +237,7 @@ def metadata_dasar(
     """Susun metadata yang disimpan bersama model."""
     return {
         "nama_model": DESKRIPSI_MODEL,
-        "dibuat": dt.datetime.now().isoformat(timespec="seconds"),
+        "dibuat": dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).isoformat(timespec="seconds"),
         "n_data": n_data,
         "jumlah_kelas": len(distribusi),
         "distribusi": distribusi,

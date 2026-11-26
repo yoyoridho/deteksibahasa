@@ -1,202 +1,705 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Deteksi bahasa daerah Indonesia dengan machine learning: Jawa, Sunda, Minang, Batak, Bugis, Bali, Madura, Banjar.">
-  <title>Detektor Bahasa Daerah — AI NLP</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-  <div class="aura aura-1" aria-hidden="true"></div>
-  <div class="aura aura-2" aria-hidden="true"></div>
-
-  <main class="shell">
-    <header class="hero">
-      <div class="hero-top">
-        <span class="badge"><span class="pulse"></span> AI · NLP · Bahasa Nusantara</span>
-        {% if info.siap %}
-          <span class="status ok">Model siap</span>
-        {% else %}
-          <span class="status warn">Model belum dilatih</span>
-        {% endif %}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#15574c" />
+    <title>NusaBahasa — Detektor Bahasa Daerah</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#ringkasan"
+        ><b>n.</b><span>NusaBahasa<small>LABORATORIUM NLP</small></span></a
+      >
+      <div class="workspace">
+        <span>N</span>
+        <div>Proyek Bahasa Daerah<small>Ruang kerja penelitian</small></div>
+        <i></i>
       </div>
-      <h1>Deteksi <span class="grad">Bahasa Daerah</span></h1>
-      <p class="lead">
-        Tempel sebuah kalimat, lalu model akan menebak bahasa daerahnya beserta
-        tingkat keyakinan dan kata-kata yang menjadi pemicu prediksi.
-      </p>
-    </header>
-
-    <section class="layout">
-      <article class="panel input-panel">
-        <div class="panel-head">
-          <h2>Masukkan teks</h2>
-          <span class="hint">maks. 5.000 karakter</span>
+      <p class="nav-caption">RUANG KERJA</p>
+      <nav aria-label="Navigasi utama">
+        <a href="#ringkasan" data-view="ringkasan"><span>◫</span>Ringkasan</a
+        ><a href="#deteksi" data-view="deteksi"
+          ><span>⌕</span>Deteksi bahasa <em>AI</em></a
+        ><a href="#batch" data-view="batch"><span>▤</span>Analisis massal</a
+        ><a href="#suara" data-view="suara"><span>♬</span>Laboratorium suara</a
+        ><a href="#riwayat" data-view="riwayat"
+          ><span>◷</span>Riwayat pengujian</a
+        >
+        <p class="nav-caption">DATA & PENELITIAN</p>
+        <a href="#korpus" data-view="korpus"><span>▦</span>Eksplorasi korpus</a
+        ><a href="#evaluasi" data-view="evaluasi"
+          ><span>▥</span>Evaluasi model</a
+        ><a href="#panduan" data-view="panduan"><span>▧</span>Dokumentasi</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="dot"></span> Pemrosesan lokal
+        <p>
+          Deteksi berjalan di perangkat Anda. Terjemahan online bersifat
+          opsional.
+        </p>
+      </div>
+      <div class="profile">
+        <b>NL</b>
+        <div>Peneliti Nusantara<small>Proyek UTS · NLP</small></div>
+        <span>⌘</span>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <div>
+          <button
+            id="menu-toggle"
+            class="mobile-only text-button"
+            aria-label="Buka navigasi"
+          >
+            ☰</button
+          ><span class="breadcrumb"
+            >Ruang kerja <span>/</span>
+            <strong id="breadcrumb-title">Ringkasan</strong></span
+          >
         </div>
-
-        <label class="sr-only" for="teks">Teks yang akan dideteksi</label>
-        <textarea id="teks" maxlength="5000" spellcheck="false"
-          placeholder="Contoh: Aku arep menyang pasar tuku sayur kanggo masak sesuk."></textarea>
-
-        <div class="under-text">
-          <span id="hitung">0 / 5.000</span>
-          <button type="button" id="bersihkan" class="text-btn">Bersihkan</button>
+        <div class="top-right">
+          <span id="server-status" class="status-pill">Memuat model…</span
+          ><span class="avatar">NL</span>
         </div>
-
-        <div class="mic-row">
-          <button type="button" id="mic" class="btn mic" aria-pressed="false">
-            <span class="mic-icon" aria-hidden="true">🎙</span>
-            <span class="mic-label">Rekam suara</span>
-          </button>
-          <label class="mic-lang">
-            <span class="sr-only">Bahasa yang diucapkan</span>
-            <select id="mic-bahasa">
-              <option value="id-ID">Indonesia</option>
-              <option value="jv-ID">Jawa</option>
-              <option value="su-ID">Sunda</option>
-              <option value="min-ID">Minang</option>
-              <option value="bbc-ID">Batak</option>
-              <option value="ban-ID">Bali</option>
-              <option value="mad-ID">Madura</option>
-              <option value="bug-ID">Bugis</option>
-              <option value="bjn-ID">Banjar</option>
-            </select>
-          </label>
-          <p id="mic-status" class="mic-status" aria-live="polite">
-            Ucapkan kalimat, lalu klik lagi untuk berhenti.
-          </p>
-        </div>
-
-        <div class="actions">
-          <button type="button" id="deteksi" class="btn primary">
-            <span class="spinner" hidden aria-hidden="true"></span>
-            <span class="btn-label">Deteksi Bahasa</span>
-          </button>
-          <button type="button" id="acak" class="btn ghost">Coba contoh</button>
-        </div>
-
-        <div class="examples">
-          <p>Contoh cepat</p>
-          <div id="contoh-list" class="chips"></div>
-        </div>
-
-        {% if not info.siap %}
-          <div class="notice warn-box">
-            Model belum tersedia. Jalankan <code>python train.py</code> terlebih dahulu,
-            lalu muat ulang halaman ini.
-          </div>
-        {% endif %}
-      </article>
-
-      <article class="panel result-panel" aria-live="polite">
-        <div id="kosong" class="empty">
-          <div class="empty-icon" aria-hidden="true">◎</div>
-          <h2>Hasil deteksi</h2>
-          <p>Hasil akan muncul di sini setelah kamu menekan tombol deteksi.</p>
-        </div>
-
-        <div id="isi" hidden>
-          <div class="result-top">
+      </header>
+      <main>
+        <section id="view-ringkasan" class="view">
+          <div class="page-heading">
             <div>
-              <p class="eyebrow">Bahasa terdeteksi</p>
-              <h2 id="bahasa">-</h2>
-              <p id="wilayah" class="region">-</p>
+              <p class="eyebrow">BAHASA KITA, IDENTITAS KITA</p>
+              <h1>Jelajahi bahasa Nusantara<span class="accent">.</span></h1>
+              <p>
+                Satu ruang untuk mengenali, memahami, dan meneliti keragaman
+                bahasa daerah.
+              </p>
             </div>
-            <div class="score-ring" id="ring">
-              <span id="keyakinan">0%</span>
-              <small>keyakinan</small>
-            </div>
+            <a href="#deteksi" class="button primary">Mulai deteksi ↗</a>
           </div>
-
-          <div class="bar-wrap">
-            <div class="bar"><span id="bar-utama"></span></div>
-          </div>
-
-          <div id="peringatan" class="notice warn-box" hidden></div>
-
-          <div class="section-title">
-            <h3>Kemungkinan lain</h3>
-            <span>skor model</span>
-          </div>
-          <ul id="top-lain" class="top-list"></ul>
-
-          <div class="section-title">
-            <h3>Kata kunci</h3>
-            <span>pemicu prediksi</span>
-          </div>
-          <div id="kata-kunci" class="chips keywords"></div>
-
-          <div class="section-title">
-            <h3>Terjemahan</h3>
-            <span>ke bahasa Indonesia</span>
-          </div>
-          <div class="translate-box">
-            <div class="translate-controls">
-              <button type="button" id="terjemahkan" class="btn translate-btn">
-                <span class="spinner" hidden aria-hidden="true"></span>
-                <span class="btn-label">Terjemahkan ke Indonesia</span>
-              </button>
-              <label class="toggle">
-                <input type="checkbox" id="online" {% if terjemahan_online %}checked{% endif %}>
-                <span>Online (Google)</span>
-              </label>
-            </div>
-            <p class="translate-note">
-              Mode online mengirim teks ke Google Translate. Matikan untuk memakai
-              korpus paralel dan kamus lokal.
-            </p>
-            <div id="terjemahan-hasil" class="translate-result" hidden>
-              <p id="terjemahan-teks" class="translate-text"></p>
-              <div class="translate-meta">
-                <span id="terjemahan-metode" class="method-badge"></span>
-                <span id="terjemahan-catatan" class="translate-catatan"></span>
+          <div id="summary-stats" class="stats-grid"></div>
+          <div class="overview-grid">
+            <article class="hero-card">
+              <div class="hero-copy">
+                <span class="subtle-badge">NUSABAHASA INTELLIGENCE</span>
+                <h2>Setiap bahasa<br />punya cerita.</h2>
+                <p>
+                  Kenali pola bahasa daerah dari teks Anda. Temukan bahasa,
+                  tingkat keyakinan, dan kata yang membentuk prediksinya.
+                </p>
+                <a href="#deteksi" class="button cream"
+                  >Coba deteksi bahasa →</a
+                >
+                <div class="hero-foot">
+                  ✦ &nbsp;8 bahasa daerah + Bahasa Indonesia
+                </div>
               </div>
-            </div>
-            <div id="terjemahan-error" class="notice error" hidden></div>
+              <div class="word-orbit" aria-hidden="true">
+                <div class="orbit o1"></div>
+                <div class="orbit o2"></div>
+                <span class="orbit-center">Aa<small>nusantara</small></span
+                ><span class="floating f1">Sugeng enjing</span
+                ><span class="floating f2">Wilujeng</span
+                ><span class="floating f3">Rahajeng</span
+                ><span class="floating f4">Horas!</span
+                ><span class="spark">✳</span>
+              </div>
+            </article>
+            <article class="card quick-card">
+              <div class="card-heading">
+                <div>
+                  <h2>Deteksi cepat</h2>
+                  <p>Coba satu kalimat, lihat bahasanya.</p>
+                </div>
+                <span class="small-icon">⌕</span>
+              </div>
+              <label class="sr-only" for="quick-text">Teks deteksi cepat</label
+              ><textarea
+                id="quick-text"
+                rows="4"
+                maxlength="5000"
+                placeholder="Contoh: Abdi badé angkat ka pasar…"
+              ></textarea>
+              <div class="quick-examples">
+                <button data-quick="Aku arep mangan sega ing omah.">Jawa</button
+                ><button data-quick="Abdi badé angkat ka pasar.">Sunda</button
+                ><button data-quick="Ambo nak pai ka pasa.">Minang</button>
+              </div>
+              <button id="quick-detect" class="button primary full">
+                Analisis teks →
+              </button>
+            </article>
           </div>
-        </div>
-
-        <div id="error" class="notice error" hidden></div>
-      </article>
-    </section>
-
-    <section class="stats" aria-label="Informasi model">
-      <div class="stat">
-        <span>Akurasi CV</span>
-        <strong>
-          {% if info.akurasi_cv is not none %}{{ "%.1f"|format(info.akurasi_cv * 100) }}%{% else %}—{% endif %}
-        </strong>
-        <small>validasi silang 5 lipat</small>
-      </div>
-      <div class="stat">
-        <span>Akurasi uji</span>
-        <strong>
-          {% if info.akurasi_holdout is not none %}{{ "%.1f"|format(info.akurasi_holdout * 100) }}%{% else %}—{% endif %}
-        </strong>
-        <small>hold-out 20% per grup</small>
-      </div>
-      <div class="stat">
-        <span>Data korpus</span>
-        <strong>{{ "{:,}".format(info.n_data).replace(",", ".") if info.n_data else "—" }}</strong>
-        <small>kalimat berlabel</small>
-      </div>
-      <div class="stat">
-        <span>Bahasa</span>
-        <strong>{{ info.jumlah_kelas if info.jumlah_kelas else "—" }}</strong>
-        <small>Jawa s.d. Indonesia</small>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <p>
-        Model: <strong>{{ info.nama_model }}</strong>.
-        Hasil bersifat probabilistik — gunakan sebagai alat bantu, bukan keputusan final.
-      </p>
-      <p class="muted">Dibuat dengan Python, scikit-learn, dan Flask.</p>
-    </footer>
-  </main>
-
-  <script src="{{ url_for('static', filename='app.js') }}"></script>
-</body>
+          <div class="lower-grid">
+            <article class="card">
+              <div class="card-heading">
+                <div>
+                  <h2>Komposisi korpus</h2>
+                  <p>Distribusi kalimat pada setiap bahasa</p>
+                </div>
+                <a href="#korpus" class="text-link">Lihat korpus ↗</a>
+              </div>
+              <div id="distribution-chart" class="distribution-chart"></div>
+              <div class="chart-footer">
+                <span class="dot"></span> Data berlabel
+                <span id="group-count"></span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-heading">
+                <div>
+                  <h2>Alur analisis</h2>
+                  <p>Dari teks menjadi wawasan</p>
+                </div>
+                <span class="small-icon">↳</span>
+              </div>
+              <ol class="pipeline-list">
+                <li>
+                  <span>01</span>
+                  <div>
+                    <strong>Masukkan teks atau suara</strong>
+                    <p>Tulis kalimat atau transkripsikan ucapan.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <strong>Normalisasi & ekstraksi fitur</strong>
+                    <p>Unicode, token, n-gram karakter dan kata.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <strong>Kenali bahasa & interpretasi</strong>
+                    <p>Prediksi, skor model, kata kunci, dan OOV.</p>
+                  </div>
+                </li>
+              </ol>
+              <a href="#panduan" class="text-link">Pelajari cara kerjanya →</a>
+            </article>
+          </div>
+          <div class="research-note">
+            <span>ⓘ</span>
+            <p>
+              <strong>Ruang eksperimen, dengan hasil yang transparan.</strong>
+              Korpus awal bersifat demonstrasi. Skor evaluasi internal belum
+              mewakili seluruh penutur, dialek, dan konteks bahasa.
+            </p>
+            <a href="#evaluasi">Lihat evaluasi →</a>
+          </div>
+        </section>
+        <section id="view-deteksi" class="view" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">LABORATORIUM TEKS</p>
+              <h1>Deteksi bahasa daerah<span class="accent">.</span></h1>
+              <p>
+                Telusuri prediksi, pola kosakata, dan kemungkinan bahasa dalam
+                kalimat.
+              </p>
+            </div>
+            <span class="tag">TF-IDF + Logistic Regression</span>
+          </div>
+          <div class="two-col">
+            <article class="card">
+              <div class="card-heading">
+                <h2>Teks yang ingin dianalisis</h2>
+                <button id="bersihkan" class="text-button">Bersihkan</button>
+              </div>
+              <label for="teks">Masukkan teks</label
+              ><textarea
+                id="teks"
+                rows="8"
+                maxlength="5000"
+                placeholder="Tulis atau tempel kalimat dalam bahasa daerah di sini…"
+              ></textarea>
+              <div class="input-meta">
+                <span>Ctrl + Enter untuk deteksi</span
+                ><span id="hitung">0 / 5.000</span>
+              </div>
+              <div class="button-row">
+                <button id="mic" class="button secondary" aria-pressed="false">
+                  ♬ Rekam suara</button
+                ><label class="sr-only" for="mic-bahasa">Bahasa ucapan</label
+                ><select id="mic-bahasa">
+                  <option value="id-ID">Ucapan Indonesia</option>
+                  <option value="jv-ID">Ucapan Jawa</option>
+                  <option value="su-ID">Ucapan Sunda</option>
+                </select>
+              </div>
+              <p id="mic-status" class="helper">
+                Transkripsi memakai layanan browser; dukungan bahasa bervariasi.
+              </p>
+              <div class="button-row">
+                <button id="deteksi" class="button primary">
+                  Deteksi bahasa ↗</button
+                ><button id="analisis-segmen" class="button secondary">
+                  Analisis per kalimat
+                </button>
+              </div>
+              <div id="error" class="notice error" role="alert" hidden></div>
+              <div class="divider"></div>
+              <div class="card-heading">
+                <h3>Butuh inspirasi?</h3>
+                <button id="acak" class="text-button">Acak contoh ↻</button>
+              </div>
+              <div id="contoh-list" class="chips"></div>
+            </article>
+            <article class="card" aria-live="polite">
+              <div class="card-heading">
+                <h2>Hasil analisis</h2>
+                <span class="tag">Prediksi model</span>
+              </div>
+              <div id="kosong" class="empty-state">
+                <div class="empty-symbol">Aa</div>
+                <h3>Kenali bahasa di balik kata</h3>
+                <p>
+                  Masukkan kalimat dan jalankan deteksi.<br />Hasil analisis
+                  akan muncul di sini.
+                </p>
+              </div>
+              <div id="isi" hidden>
+                <div class="result-top">
+                  <div>
+                    <p class="eyebrow">BAHASA TERDETEKSI</p>
+                    <h2 id="bahasa"></h2>
+                    <p id="wilayah" class="muted"></p>
+                  </div>
+                  <div class="confidence">
+                    <strong id="keyakinan"></strong><span>skor model</span>
+                  </div>
+                </div>
+                <div id="peringatan" class="notice warning" hidden></div>
+                <h3>Distribusi skor bahasa</h3>
+                <div id="probabilities"></div>
+                <h3>Kata pemicu prediksi</h3>
+                <div id="kata-kunci" class="chips"></div>
+                <div class="divider"></div>
+                <div class="card-heading">
+                  <h3>Terjemahan Indonesia</h3>
+                  <label class="checkbox-label"
+                    ><input id="online" type="checkbox" /> Online</label
+                  >
+                </div>
+                <p class="helper">
+                  Online mengirim teks ke Google Translate. Offline memakai
+                  korpus dan kamus.
+                </p>
+                <button id="terjemahkan" class="button secondary">
+                  Terjemahkan ke Indonesia →
+                </button>
+                <div id="terjemahan-hasil" class="translation" hidden>
+                  <p id="terjemahan-teks"></p>
+                  <small id="terjemahan-metode"></small>
+                  <p id="terjemahan-catatan" class="helper"></p>
+                </div>
+                <div id="terjemahan-error" class="notice error" hidden></div>
+                <div class="divider"></div>
+                <button id="export-result" class="text-button">
+                  ↓ Unduh hasil JSON
+                </button>
+              </div>
+            </article>
+          </div>
+          <article id="preprocessing-card" class="card space-top" hidden>
+            <div class="card-heading">
+              <div>
+                <h2>Di balik prediksi</h2>
+                <p>Normalisasi dan cakupan kosakata pelatihan</p>
+              </div>
+              <span id="oov-badge" class="tag"></span>
+            </div>
+            <p id="normalized" class="code-text"></p>
+            <div id="tokens" class="chips"></div>
+            <p id="oov-detail" class="helper"></p>
+          </article>
+          <article id="segment-card" class="card space-top" hidden>
+            <h2>Analisis per kalimat</h2>
+            <p class="helper">
+              Eksplorasi antarkalimat; belum mengidentifikasi campur kode per
+              kata.
+            </p>
+            <div id="segments"></div>
+          </article>
+        </section>
+        <section id="view-batch" class="view" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">PENGUJIAN TERSTRUKTUR</p>
+              <h1>Analisis massal<span class="accent">.</span></h1>
+              <p>Uji hingga 100 kalimat sekaligus, satu kalimat per baris.</p>
+            </div>
+          </div>
+          <article class="card">
+            <label for="batch-text">Daftar teks</label
+            ><textarea
+              id="batch-text"
+              rows="9"
+              placeholder="Aku arep mangan.&#10;Abdi badé angkat.&#10;Saya sedang belajar."
+            ></textarea>
+            <div class="button-row">
+              <button id="batch-run" class="button primary">
+                Analisis semua →</button
+              ><label class="button secondary file-label"
+                >↑ Impor .txt<input
+                  type="file"
+                  id="batch-file"
+                  accept=".txt,text/plain"
+                  hidden /></label
+              ><button id="batch-export" class="button secondary" disabled>
+                ↓ Ekspor CSV
+              </button>
+            </div>
+            <p class="helper">
+              UTF-8 · maksimal 100 KB untuk berkas · maksimal 5.000 karakter per
+              baris.
+            </p>
+            <div id="batch-error" class="notice error" hidden></div>
+            <div id="batch-summary" class="notice" hidden></div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>Teks</th>
+                    <th>Bahasa</th>
+                    <th>Skor</th>
+                    <th>Catatan</th>
+                  </tr>
+                </thead>
+                <tbody id="batch-results">
+                  <tr>
+                    <td colspan="5" class="table-empty">
+                      Hasil pengujian massal akan muncul di sini.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section id="view-suara" class="view" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">SPEECH → TEXT → LANGUAGE</p>
+              <h1>Laboratorium suara<span class="accent">.</span></h1>
+              <p>Ukur kesalahan transkripsi terhadap referensi manusia.</p>
+            </div>
+            <a href="#deteksi" class="button primary">Buka mikrofon ↗</a>
+          </div>
+          <div class="notice">
+            Gunakan mikrofon di halaman Deteksi. Audio diproses oleh layanan
+            browser. Unggah audio dan klasifikasi akustik langsung belum
+            tersedia.
+          </div>
+          <div class="two-col">
+            <article class="card">
+              <h2>Evaluasi transkripsi</h2>
+              <label for="speech-reference">Transkripsi referensi manusia</label
+              ><textarea
+                id="speech-reference"
+                rows="5"
+                maxlength="5000"
+                placeholder="Kalimat yang benar-benar diucapkan…"
+              ></textarea
+              ><label for="speech-hypothesis">Transkripsi mesin (ASR)</label
+              ><textarea
+                id="speech-hypothesis"
+                rows="5"
+                maxlength="5000"
+                placeholder="Tempel hasil ASR…"
+              ></textarea>
+              <div class="button-row">
+                <button id="speech-evaluate" class="button primary">
+                  Hitung WER & CER</button
+                ><button id="speech-copy" class="button secondary">
+                  Ambil teks detektor
+                </button>
+              </div>
+              <div id="speech-error" class="notice error" hidden></div>
+            </article>
+            <article class="card">
+              <h2>Kualitas transkripsi</h2>
+              <div id="speech-results" class="empty-state">
+                <div class="empty-symbol">♬</div>
+                <h3>Bandingkan ucapan dan teks</h3>
+                <p>WER: kesalahan kata.<br />CER: kesalahan karakter.</p>
+              </div>
+              <p class="helper">
+                Jarak Levenshtein setelah normalisasi. CER mengabaikan spasi.
+                Nilai dapat melebihi 100% karena penyisipan. Ini mengukur teks
+                yang diberikan, bukan benchmark ASR atau evaluasi penutur
+                independen.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section id="view-korpus" class="view" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">DATA EXPLORER</p>
+              <h1>Eksplorasi korpus<span class="accent">.</span></h1>
+              <p>
+                Telusuri kalimat, label bahasa, dan grup padanan paralelnya.
+              </p>
+            </div>
+            <a href="/api/unduh/korpus" class="button secondary">↓ Unduh CSV</a>
+          </div>
+          <div class="notice warning">
+            Korpus disusun untuk demonstrasi; sumber eksternal dan validasi
+            penutur belum tersedia. Belum representatif untuk penelitian
+            lapangan.
+          </div>
+          <article class="card">
+            <div class="filters">
+              <label class="sr-only" for="corpus-search">Cari kalimat</label
+              ><input
+                id="corpus-search"
+                placeholder="⌕ Cari kata atau kalimat…"
+                type="search"
+              /><label class="sr-only" for="corpus-language"
+                >Filter bahasa</label
+              ><select id="corpus-language">
+                <option value="">Semua bahasa</option></select
+              ><span id="corpus-total" class="muted"></span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Kalimat</th>
+                    <th>Bahasa</th>
+                    <th>Grup</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="corpus-results"></tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <button id="corpus-prev" class="button secondary">
+                ← Sebelumnya</button
+              ><span id="corpus-page"></span
+              ><button id="corpus-next" class="button secondary">
+                Berikutnya →
+              </button>
+            </div>
+          </article>
+        </section>
+        <section id="view-evaluasi" class="view" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">EKSPERIMEN & VALIDASI</p>
+              <h1>Evaluasi model<span class="accent">.</span></h1>
+              <p>Bandingkan algoritma dan telusuri kesalahan pada data uji.</p>
+            </div>
+            <a href="/api/unduh/metrik" class="button secondary"
+              >↓ Unduh metrik</a
+            >
+          </div>
+          <div id="evaluation-stats" class="stats-grid"></div>
+          <article class="card">
+            <div class="card-heading">
+              <div>
+                <h2>Perbandingan algoritma</h2>
+                <p>Split grup hold-out sama · hasil eksperimen aktual</p>
+              </div>
+              <a href="/api/unduh/eksperimen" class="text-link">Unduh JSON ↗</a>
+            </div>
+            <p id="experiment-method" class="helper"></p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Akurasi</th>
+                    <th>Macro-F1</th>
+                    <th>Durasi latih + uji</th>
+                  </tr>
+                </thead>
+                <tbody id="experiment-results"></tbody>
+              </table>
+            </div>
+          </article>
+          <div class="two-col space-top">
+            <article class="card">
+              <h2>Confusion matrix</h2>
+              <p class="helper">Hold-out · baris aktual, kolom prediksi</p>
+              <div id="confusion-matrix" class="table-scroll"></div>
+            </article>
+            <article class="card">
+              <h2>Metrik per bahasa</h2>
+              <p class="helper">Hold-out · Logistic Regression</p>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Bahasa</th>
+                      <th>Precision</th>
+                      <th>Recall</th>
+                      <th>F1</th>
+                      <th>N</th>
+                    </tr>
+                  </thead>
+                  <tbody id="class-metrics"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+          <article class="card space-top">
+            <h2>Analisis kesalahan</h2>
+            <p class="helper">Prediksi keliru dari nested cross-validation.</p>
+            <div id="error-analysis"></div>
+            <p class="helper">
+              Tinjau kosakata serapan, ejaan, kalimat pendek, dan OOV sebelum
+              menarik kesimpulan linguistik. Tidak ada kesalahan pada satu split
+              bukan berarti model sempurna.
+            </p>
+          </article>
+          <div class="research-note">
+            <span>ⓘ</span>
+            <p>
+              Dataset kecil dan paralel dapat menghasilkan skor tinggi. Belum
+              ada pengujian korpus luar domain atau penutur independen.
+            </p>
+          </div>
+        </section>
+        <section id="view-riwayat" class="view" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">CATATAN EKSPERIMEN</p>
+              <h1>Riwayat pengujian<span class="accent">.</span></h1>
+              <p>100 hasil deteksi terakhir disimpan di browser ini.</p>
+            </div>
+            <div class="button-row">
+              <button id="history-export" class="button secondary">
+                ↓ Ekspor JSON</button
+              ><button id="history-clear" class="button danger">
+                Hapus riwayat
+              </button>
+            </div>
+          </div>
+          <article class="card">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Teks</th>
+                    <th>Bahasa</th>
+                    <th>Skor</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="history-results"></tbody>
+              </table>
+            </div>
+          </article>
+          <p class="helper">
+            Mode privat atau pembersihan data browser dapat menghapus riwayat.
+          </p>
+        </section>
+        <section id="view-panduan" class="view" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">TENTANG PENELITIAN</p>
+              <h1>Dari data ke pemahaman<span class="accent">.</span></h1>
+              <p>Arsitektur, metodologi, dan batasan proyek secara terbuka.</p>
+            </div>
+            <a href="/api/unduh/laporan-uts" class="button secondary"
+              >↓ Laporan UTS PDF</a
+            >
+          </div>
+          <div class="two-col">
+            <article class="card prose">
+              <h2>Pipeline deteksi</h2>
+              <ol>
+                <li>Teks atau transkripsi Web Speech API.</li>
+                <li>
+                  Unicode NFKC, lowercase, bersihkan URL dan tanda baca,
+                  pertahankan aksen dan apostrof.
+                </li>
+                <li>TF-IDF karakter 2–5 gram dan kata 1–2 gram.</li>
+                <li>Logistic Regression dengan bobot kelas seimbang.</li>
+                <li>Skor bahasa, kontribusi kata, analisis OOV.</li>
+              </ol>
+              <p>
+                Skor model belum dikalibrasi. Kata kunci berasal dari bobot
+                fitur kata, bukan LIME/SHAP.
+              </p>
+            </article>
+            <article class="card prose">
+              <h2>Evaluasi yang dapat ditelusuri</h2>
+              <p>
+                Kalimat paralel dikelompokkan agar padanannya tidak bocor antara
+                latih dan uji. TF-IDF dipelajari hanya dari data latih setiap
+                split.
+              </p>
+              <p>
+                Nested cross-validation: 5 lipatan luar, 3 lipatan internal
+                untuk memilih C. Model produksi dilatih ulang pada seluruh
+                korpus.
+              </p>
+              <p>
+                Eksperimen word TF-IDF, character n-gram, hybrid TF-IDF, serta
+                embedding karakter Bi-LSTM. Epoch Bi-LSTM dipilih dari
+                validation internal per grup.
+              </p>
+            </article>
+            <article class="card prose">
+              <h2>Cakupan & batasan</h2>
+              <p>
+                Delapan bahasa daerah dan Indonesia. Batak merujuk Batak Toba.
+                Belum membedakan dialek dalam satu bahasa atau identitas
+                penutur.
+              </p>
+              <p>
+                Terjemahan offline memakai korpus dan kamus. Analisis per
+                kalimat belum mengidentifikasi campur kode per kata.
+              </p>
+              <p>
+                Korpus memerlukan sumber berlisensi dan validasi penutur asli.
+                FastText, Transformer, unggah audio, dan klasifikasi akustik
+                langsung belum tersedia.
+              </p>
+            </article>
+            <article class="card prose">
+              <h2>Pemetaan tugas UTS</h2>
+              <p>
+                <strong>C1–C2:</strong> teori, eksplorasi data, Unicode,
+                tokenisasi, morfologi.
+              </p>
+              <p>
+                <strong>C3:</strong> TF-IDF, klasifikasi, Bi-LSTM, integrasi
+                transkripsi suara.
+              </p>
+              <p>
+                <strong>C4–C5:</strong> perbandingan model, macro-F1, confusion
+                matrix, analisis kesalahan, OOV, WER/CER, batas generalisasi.
+              </p>
+              <p>
+                <strong>C6:</strong> dashboard terintegrasi, dokumentasi, dan
+                ekspor pengujian. Laporan lengkap: docs/LAPORAN_UTS.md.
+              </p>
+            </article>
+          </div>
+        </section>
+        <footer class="footer">
+          <span
+            ><b>n.</b> NusaBahasa
+            <span class="muted">/ Laboratorium Bahasa Nusantara</span></span
+          ><span>Python · scikit-learn · Flask <span class="dot"></span></span>
+        </footer>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
 </html>

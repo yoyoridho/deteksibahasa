@@ -17,7 +17,7 @@ MIN_CONFIDENCE = 0.30
 # --- Terjemahan ke bahasa Indonesia ---------------------------------------
 # Google Translate dipakai lebih dulu untuk bahasa yang didukung. Jika
 # dinonaktifkan/gagal, terjemahan memakai korpus paralel lalu kamus lokal.
-TERJEMAHAN_ONLINE = True
+TERJEMAHAN_ONLINE = False
 TERJEMAHAN_TIMEOUT = 8
 AMBANG_KORPUS = 0.72
 MIN_IRISAN_KORPUS = 0.55

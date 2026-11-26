@@ -4,7 +4,10 @@ __pycache__/
 venv/
 .env
 models/*.joblib
-reports/
+reports/*
+!reports/metrics.json
+!reports/experiments.json
+!reports/laporan_evaluasi.txt
 .pytest_cache/
 .coverage
 htmlcov/

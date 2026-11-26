@@ -1,0 +1,76 @@
+LAPORAN EVALUASI DETEKSI BAHASA DAERAH
+====================================================
+Model            : TF-IDF karakter + kata, Logistic Regression
+Dibuat           : 2026-11-11T16:26:40+07:00
+Data             : 405 kalimat, 9 kelas, 45 grup
+Data latih/uji   : 324 / 81 kalimat
+Parameter C      : 1.0
+
+Distribusi kelas:
+  Bali           45
+  Banjar         45
+  Batak          45
+  Bugis          45
+  Indonesia      45
+  Jawa           45
+  Madura         45
+  Minang         45
+  Sunda          45
+
+HASIL HOLD-OUT (20.0%, dipisah per grup)
+----------------------------------------------------
+Akurasi          : 1.0000
+Macro F1         : 1.0000
+
+              precision    recall  f1-score   support
+
+        Bali      1.000     1.000     1.000         9
+      Banjar      1.000     1.000     1.000         9
+       Batak      1.000     1.000     1.000         9
+       Bugis      1.000     1.000     1.000         9
+   Indonesia      1.000     1.000     1.000         9
+        Jawa      1.000     1.000     1.000         9
+      Madura      1.000     1.000     1.000         9
+      Minang      1.000     1.000     1.000         9
+       Sunda      1.000     1.000     1.000         9
+
+    accuracy                          1.000        81
+   macro avg      1.000     1.000     1.000        81
+weighted avg      1.000     1.000     1.000        81
+
+Matriks kebingungan (baris = aktual, kolom = prediksi):
+                  Bali     Banjar      Batak      Bugis  Indonesia       Jawa     Madura     Minang      Sunda
+Bali                 9          0          0          0          0          0          0          0          0
+Banjar               0          9          0          0          0          0          0          0          0
+Batak                0          0          9          0          0          0          0          0          0
+Bugis                0          0          0          9          0          0          0          0          0
+Indonesia            0          0          0          0          9          0          0          0          0
+Jawa                 0          0          0          0          0          9          0          0          0
+Madura               0          0          0          0          0          0          9          0          0
+Minang               0          0          0          0          0          0          0          9          0
+Sunda                0          0          0          0          0          0          0          0          9
+
+NESTED VALIDASI SILANG (5 lipatan luar, 3 internal; seluruh data)
+----------------------------------------------------
+Akurasi          : 0.9926
+Macro F1         : 0.9926
+
+              precision    recall  f1-score   support
+
+        Bali      1.000     0.956     0.977        45
+      Banjar      1.000     0.978     0.989        45
+       Batak      1.000     1.000     1.000        45
+       Bugis      1.000     1.000     1.000        45
+   Indonesia      0.978     1.000     0.989        45
+        Jawa      0.978     1.000     0.989        45
+      Madura      1.000     1.000     1.000        45
+      Minang      1.000     1.000     1.000        45
+       Sunda      0.978     1.000     0.989        45
+
+    accuracy                          0.993       405
+   macro avg      0.993     0.993     0.993       405
+weighted avg      0.993     0.993     0.993       405
+
+
+Catatan: korpus ini adalah data awal yang disusun untuk demonstrasi.
+Ganti dengan korpus yang lebih besar dan beragam untuk penggunaan nyata.

@@ -1,0 +1,1091 @@
+{
+  "seed": 42,
+  "n_latih": 324,
+  "n_uji": 81,
+  "label": [
+    "Bali",
+    "Banjar",
+    "Batak",
+    "Bugis",
+    "Indonesia",
+    "Jawa",
+    "Madura",
+    "Minang",
+    "Sunda"
+  ],
+  "grup_latih": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "16",
+    "17",
+    "18",
+    "19",
+    "2",
+    "20",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "29",
+    "3",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "37",
+    "38",
+    "39",
+    "4",
+    "40",
+    "41",
+    "44",
+    "7",
+    "8",
+    "9"
+  ],
+  "grup_uji": [
+    "15",
+    "21",
+    "28",
+    "36",
+    "42",
+    "43",
+    "45",
+    "5",
+    "6"
+  ],
+  "metode": "Hold-out grup 80/20 identik; parameter baseline ditetapkan sebelumnya. Bi-LSTM memakai validation internal per grup.",
+  "catatan": "Dataset demonstrasi buatan, bukan tolok ukur umum. Jangan memilih pemenang lalu mengklaim skor uji sebagai estimasi independen baru.",
+  "hasil": [
+    {
+      "nama": "Word TF-IDF + Naive Bayes",
+      "akurasi": 1.0,
+      "macro_f1": 1.0,
+      "durasi_detik": 0.032,
+      "per_kelas": {
+        "Bali": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Banjar": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Batak": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Bugis": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Indonesia": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Jawa": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Madura": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Minang": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Sunda": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 81.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 81.0
+        }
+      },
+      "matriks": [
+        [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "kesalahan": [],
+      "parameter": "Parameter ditetapkan sebelum evaluasi uji"
+    },
+    {
+      "nama": "Word TF-IDF + SVM",
+      "akurasi": 1.0,
+      "macro_f1": 1.0,
+      "durasi_detik": 0.032,
+      "per_kelas": {
+        "Bali": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Banjar": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Batak": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Bugis": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Indonesia": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Jawa": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Madura": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Minang": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Sunda": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 81.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 81.0
+        }
+      },
+      "matriks": [
+        [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "kesalahan": [],
+      "parameter": "Parameter ditetapkan sebelum evaluasi uji"
+    },
+    {
+      "nama": "Character TF-IDF + SVM",
+      "akurasi": 1.0,
+      "macro_f1": 1.0,
+      "durasi_detik": 0.082,
+      "per_kelas": {
+        "Bali": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Banjar": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Batak": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Bugis": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Indonesia": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Jawa": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Madura": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Minang": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Sunda": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 81.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 81.0
+        }
+      },
+      "matriks": [
+        [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "kesalahan": [],
+      "parameter": "Parameter ditetapkan sebelum evaluasi uji"
+    },
+    {
+      "nama": "Hybrid TF-IDF + Logistic Regression",
+      "akurasi": 1.0,
+      "macro_f1": 1.0,
+      "durasi_detik": 0.29,
+      "per_kelas": {
+        "Bali": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Banjar": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Batak": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Bugis": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Indonesia": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Jawa": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Madura": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Minang": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Sunda": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 81.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 81.0
+        }
+      },
+      "matriks": [
+        [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "kesalahan": [],
+      "parameter": "Parameter ditetapkan sebelum evaluasi uji"
+    },
+    {
+      "nama": "Character embedding + Bi-LSTM",
+      "akurasi": 0.6790123456790124,
+      "macro_f1": 0.6783906075959739,
+      "durasi_detik": 28.874,
+      "per_kelas": {
+        "Bali": {
+          "precision": 1.0,
+          "recall": 0.5555555555555556,
+          "f1-score": 0.7142857142857143,
+          "support": 9.0
+        },
+        "Banjar": {
+          "precision": 0.7777777777777778,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.7777777777777778,
+          "support": 9.0
+        },
+        "Batak": {
+          "precision": 1.0,
+          "recall": 0.4444444444444444,
+          "f1-score": 0.6153846153846154,
+          "support": 9.0
+        },
+        "Bugis": {
+          "precision": 0.6,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.631578947368421,
+          "support": 9.0
+        },
+        "Indonesia": {
+          "precision": 0.5454545454545454,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.6,
+          "support": 9.0
+        },
+        "Jawa": {
+          "precision": 0.5833333333333334,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.6666666666666666,
+          "support": 9.0
+        },
+        "Madura": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.6666666666666666,
+          "support": 9.0
+        },
+        "Minang": {
+          "precision": 0.6153846153846154,
+          "recall": 0.8888888888888888,
+          "f1-score": 0.7272727272727273,
+          "support": 9.0
+        },
+        "Sunda": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.7058823529411765,
+          "support": 9.0
+        },
+        "accuracy": 0.6790123456790124,
+        "macro avg": {
+          "precision": 0.7265129931796598,
+          "recall": 0.6790123456790124,
+          "f1-score": 0.6783906075959739,
+          "support": 81.0
+        },
+        "weighted avg": {
+          "precision": 0.7265129931796598,
+          "recall": 0.6790123456790124,
+          "f1-score": 0.6783906075959739,
+          "support": 81.0
+        }
+      },
+      "matriks": [
+        [
+          5,
+          1,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          1,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          6,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          6,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          6
+        ]
+      ],
+      "kesalahan": [
+        {
+          "teks": "Isukan abdi badé angkat ka Bandung naék karéta.",
+          "aktual": "Sunda",
+          "prediksi": "Indonesia"
+        },
+        {
+          "teks": "Marsogot ahu naeng tu Medan mardalan sian kareta.",
+          "aktual": "Batak",
+          "prediksi": "Sunda"
+        },
+        {
+          "teks": "Benjang semeng titiang jagi lunga ka Denpasar nganggen kereta.",
+          "aktual": "Bali",
+          "prediksi": "Madura"
+        },
+        {
+          "teks": "Laggu' sengko' arep mangkat ka Surabaya naek kereta.",
+          "aktual": "Madura",
+          "prediksi": "Bugis"
+        },
+        {
+          "teks": "Isuk ulun handak tulak ka Banjarmasin naik karita.",
+          "aktual": "Banjar",
+          "prediksi": "Jawa"
+        },
+        {
+          "teks": "Besok pagi saya akan berangkat ke kota naik kereta.",
+          "aktual": "Indonesia",
+          "prediksi": "Jawa"
+        },
+        {
+          "teks": "Wong tuwaku padha dadi petani ing desa.",
+          "aktual": "Jawa",
+          "prediksi": "Madura"
+        },
+        {
+          "teks": "Kolot abdi sami janten patani di désa.",
+          "aktual": "Sunda",
+          "prediksi": "Indonesia"
+        },
+        {
+          "teks": "Urang tuo ambo manjadi patani di kampuang.",
+          "aktual": "Minang",
+          "prediksi": "Banjar"
+        },
+        {
+          "teks": "Natoras hu paduahon somal ni tani di huta.",
+          "aktual": "Batak",
+          "prediksi": "Minang"
+        },
+        {
+          "teks": "Totoku mancaji tani ri desa.",
+          "aktual": "Bugis",
+          "prediksi": "Jawa"
+        },
+        {
+          "teks": "Krama lingsir titiange sami dados petani ring desa.",
+          "aktual": "Bali",
+          "prediksi": "Indonesia"
+        },
+        {
+          "teks": "Orang tua saya bekerja sebagai petani di desa.",
+          "aktual": "Indonesia",
+          "prediksi": "Bugis"
+        },
+        {
+          "teks": "Uwakkiring tulung ri iko mabbawa tas iye.",
+          "aktual": "Bugis",
+          "prediksi": "Jawa"
+        },
+        {
+          "teks": "Ibana marsiajar gogo asa taralusi ujian.",
+          "aktual": "Batak",
+          "prediksi": "Bugis"
+        },
+        {
+          "teks": "Dane malajah pisan mangda dados lulus ulangan.",
+          "aktual": "Bali",
+          "prediksi": "Banjar"
+        },
+        {
+          "teks": "Ba'na belajar tenanan sopaja bisa lulus ujian.",
+          "aktual": "Madura",
+          "prediksi": "Indonesia"
+        },
+        {
+          "teks": "Ndang sengaja ahu modom sahat tu ari.",
+          "aktual": "Batak",
+          "prediksi": "Sunda"
+        },
+        {
+          "teks": "De' sengaja matinro sahat ri esso.",
+          "aktual": "Bugis",
+          "prediksi": "Madura"
+        },
+        {
+          "teks": "Ayo padha menyang warung mangan bakso.",
+          "aktual": "Jawa",
+          "prediksi": "Minang"
+        },
+        {
+          "teks": "Hayu urang angkat ka warung dahar bakso.",
+          "aktual": "Sunda",
+          "prediksi": "Bugis"
+        },
+        {
+          "teks": "Ayo hita tu lapo mangan bakso.",
+          "aktual": "Batak",
+          "prediksi": "Minang"
+        },
+        {
+          "teks": "Ayo ajak makejang lunga ka warung ngajeng bakso.",
+          "aktual": "Bali",
+          "prediksi": "Indonesia"
+        },
+        {
+          "teks": "Ayo padha mangkat ka warung ngakan bakso.",
+          "aktual": "Madura",
+          "prediksi": "Minang"
+        },
+        {
+          "teks": "Ayo kita tulak ka warung makan bakso.",
+          "aktual": "Banjar",
+          "prediksi": "Minang"
+        },
+        {
+          "teks": "Ayo kita pergi ke warung makan bakso.",
+          "aktual": "Indonesia",
+          "prediksi": "Jawa"
+        }
+      ],
+      "epoch_terpilih": 20,
+      "catatan": "Subword tingkat karakter; epoch dipilih dari validation terpisah per grup. Data kecil dapat membatasi performa."
+    }
+  ]
+}

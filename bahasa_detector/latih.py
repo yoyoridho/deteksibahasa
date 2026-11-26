@@ -13,7 +13,7 @@ from sklearn.metrics import (
     confusion_matrix,
     f1_score,
 )
-from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold, cross_val_predict
+from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
 
 from .config import (
     DATA_PATH,
@@ -66,7 +66,13 @@ def latih_model(
 
     Mengembalikan ringkasan hasil pelatihan.
     """
+    if not 0 < test_size < 1:
+        raise ValueError("test_size harus di antara 0 dan 1.")
+    if not daftar_C or any(c <= 0 for c in daftar_C):
+        raise ValueError("Semua kandidat C harus positif.")
     X, y, grup = muat_data(data_path)
+    if len(set(grup)) < 10:
+        raise ValueError("Pelatihan memerlukan minimal 10 grup independen.")
     kelas = sorted(set(y))
     distribusi = ringkasan_kelas(y)
 
@@ -111,9 +117,21 @@ def latih_model(
     cv_luar = StratifiedGroupKFold(
         n_splits=5, shuffle=True, random_state=random_state
     )
-    y_pred_cv = cross_val_predict(
-        model_terbaik, X, y, groups=grup, cv=cv_luar, n_jobs=1
-    )
+    # Nested CV: pemilihan C hanya melihat grup latih setiap lipatan luar.
+    y_pred_cv = np.empty(len(y), dtype=object)
+    skor_lipatan = []
+    for latih_cv, uji_cv in cv_luar.split(X, y, grup):
+        pencari_cv = GridSearchCV(
+            buat_pipeline(), {"klasifier__C": list(daftar_C)},
+            cv=StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=random_state),
+            scoring="f1_macro", n_jobs=1,
+        )
+        pencari_cv.fit([X[i] for i in latih_cv], [y[i] for i in latih_cv],
+                       groups=[grup[i] for i in latih_cv])
+        pred = pencari_cv.predict([X[i] for i in uji_cv])
+        y_pred_cv[uji_cv] = pred
+        skor_lipatan.append(float(accuracy_score([y[i] for i in uji_cv], pred)))
+    y_pred_cv = y_pred_cv.tolist()
     akurasi_cv = accuracy_score(y, y_pred_cv)
     f1_cv = f1_score(y, y_pred_cv, average="macro", zero_division=0)
     laporan_cv = classification_report(
@@ -160,7 +178,7 @@ def latih_model(
             "Distribusi kelas:",
             *[f"  {nama:<12} {jumlah:>4}" for nama, jumlah in distribusi.items()],
             "",
-            "HASIL HOLD-OUT (20%, dipisah per grup)",
+            f"HASIL HOLD-OUT ({len(X_uji)/len(X):.1%}, dipisah per grup)",
             "-" * 52,
             f"Akurasi          : {akurasi_holdout:.4f}",
             f"Macro F1         : {f1_holdout:.4f}",
@@ -169,7 +187,7 @@ def latih_model(
             "Matriks kebingungan (baris = aktual, kolom = prediksi):",
             _format_matriks(matriks, kelas),
             "",
-            "VALIDASI SILANG 5 LIPAT (seluruh data)",
+            "NESTED VALIDASI SILANG (5 lipatan luar, 3 internal; seluruh data)",
             "-" * 52,
             f"Akurasi          : {akurasi_cv:.4f}",
             f"Macro F1         : {f1_cv:.4f}",
@@ -195,12 +213,18 @@ def latih_model(
             "akurasi": round(float(akurasi_holdout), 6),
             "macro_f1": round(float(f1_holdout), 6),
             "laporan": laporan_holdout,
+            "per_kelas": classification_report(y_uji, y_pred_uji, labels=kelas, output_dict=True, zero_division=0),
+            "kesalahan": [dict(teks=t, aktual=a, prediksi=p) for t, a, p in zip(X_uji, y_uji, y_pred_uji) if a != p],
         },
         "cross_validation": {
             "lipatan": 5,
             "akurasi": round(float(akurasi_cv), 6),
             "macro_f1": round(float(f1_cv), 6),
             "laporan": laporan_cv,
+            "metode": "Nested StratifiedGroupKFold: 5 lipatan luar, 3 lipatan pemilihan C",
+            "skor_lipatan": skor_lipatan,
+            "per_kelas": classification_report(y, y_pred_cv, labels=kelas, output_dict=True, zero_division=0),
+            "kesalahan": [dict(teks=t, aktual=a, prediksi=p) for t, a, p in zip(X, y, y_pred_cv) if a != p],
         },
         "matriks_kebingungan": {
             "label": kelas,
